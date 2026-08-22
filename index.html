@@ -8,30 +8,86 @@
 
     <meta
         name="description"
-        content="Yogesh Champ (@yogesh-champ) — Android developer, custom ROM developer and tester."
+        content="Yogesh Champ (@yogesh-champ) — Android developer, custom ROM developer and occasional ROM tester. Android, device trees, open source, Linux, emulation and ROM history."
     >
 
     <meta name="author" content="Yogesh Champ">
 
-    <meta property="og:title" content="Yogesh Champ — Android Developer">
-    <meta
-        property="og:description"
-        content="Android, custom ROMs, open source and ROM testing."
+    <link
+        rel="canonical"
+        href="https://yogesh-champ.github.io/"
     >
+
+    <!-- Open Graph -->
+    <meta property="og:title"
+        content="Yogesh Champ — Android Developer & Custom ROM Tester">
+
+    <meta property="og:description"
+        content="Android development, custom ROMs, device trees, open source, ROM testing, Linux and emulation.">
+
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://yogesh-champ.github.io/">
+
+    <meta property="og:url"
+        content="https://yogesh-champ.github.io/">
+
+    <meta property="og:image"
+        content="https://yogesh-champ.github.io/avatar.png">
+
+    <meta property="og:image:alt"
+        content="Yogesh Champ">
+
+    <!-- Structured identity data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Yogesh Champ",
+        "alternateName": [
+            "Yogesh-Champ",
+            "yogesh-champ",
+            "@Yogesh_champ",
+            "@Yogesh_Champ002"
+        ],
+        "url": "https://yogesh-champ.github.io/",
+        "image": "https://yogesh-champ.github.io/avatar.png",
+        "jobTitle": "Android Developer",
+        "knowsAbout": [
+            "Android",
+            "Android development",
+            "Custom ROMs",
+            "ROM testing",
+            "Device trees",
+            "Linux",
+            "Open source software",
+            "Git",
+            "Emulation",
+            "PC hardware",
+            "Android devices"
+        ],
+        "sameAs": [
+            "https://github.com/yogesh-champ",
+            "https://t.me/Yogesh_champ",
+            "https://www.instagram.com/yogesh_champ/",
+            "https://www.youtube.com/channel/UCGqVEg0-Iikpta8ChcCrV1w",
+            "https://in.pinterest.com/yogesh0champ/_profile/",
+            "https://x.com/Yogesh_Champ002"
+        ]
+    }
+    </script>
 
     <style>
         :root {
-            --bg: #080b10;
-            --card: #10151d;
-            --card-hover: #151c26;
-            --text: #f3f5f7;
-            --muted: #9aa5b1;
-            --border: #202a36;
+            --bg: #070a0f;
+            --bg2: #0b1119;
+            --card: #101720;
+            --card2: #141c27;
+            --text: #f4f7fb;
+            --muted: #9eabb8;
+            --border: #202c39;
             --accent: #58a6ff;
-            --accent-hover: #79b8ff;
-            --max-width: 950px;
+            --accent2: #79b8ff;
+            --green: #3fb950;
+            --max: 1080px;
         }
 
         * {
@@ -45,14 +101,15 @@
         }
 
         body {
-            background:
-                radial-gradient(circle at top, #111a27 0%, var(--bg) 42%);
+            min-height: 100vh;
             color: var(--text);
+            background:
+                radial-gradient(circle at 50% -10%, #17273b 0%, var(--bg) 38%),
+                var(--bg);
             font-family:
                 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
                 Roboto, Helvetica, Arial, sans-serif;
             line-height: 1.7;
-            min-height: 100vh;
         }
 
         a {
@@ -61,8 +118,8 @@
         }
 
         .container {
-            width: min(100% - 32px, var(--max-width));
-            margin: 0 auto;
+            width: min(calc(100% - 32px), var(--max));
+            margin: auto;
         }
 
         /* Navigation */
@@ -71,12 +128,13 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            backdrop-filter: blur(12px);
-            background: rgba(8, 11, 16, 0.78);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            background: rgba(7,10,15,.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
         }
 
-        .nav-inner {
+        .nav {
             min-height: 64px;
             display: flex;
             align-items: center;
@@ -85,156 +143,189 @@
         }
 
         .brand {
-            font-weight: 700;
-            letter-spacing: -0.02em;
+            font-weight: 750;
+            letter-spacing: -.02em;
         }
 
-        .nav-links {
+        .navlinks {
             display: flex;
-            gap: 22px;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
             color: var(--muted);
-            font-size: 0.95rem;
+            font-size: .9rem;
         }
 
-        .nav-links a {
-            transition: color 0.2s ease;
-        }
-
-        .nav-links a:hover {
+        .navlinks a:hover {
             color: var(--text);
         }
 
         /* Hero */
 
         .hero {
+            padding: 95px 0 85px;
             text-align: center;
-            padding: 90px 0 70px;
         }
 
         .avatar {
-            width: 150px;
-            height: 150px;
+            width: 155px;
+            height: 155px;
             object-fit: cover;
             border-radius: 50%;
-            border: 4px solid #182231;
+            border: 4px solid #182432;
             box-shadow:
-                0 0 0 1px rgba(255,255,255,0.08),
-                0 20px 60px rgba(0,0,0,0.45);
-            margin-bottom: 28px;
+                0 0 0 1px rgba(255,255,255,.08),
+                0 25px 70px rgba(0,0,0,.5);
+            margin-bottom: 25px;
         }
 
-        .hero h1 {
-            font-size: clamp(2.4rem, 7vw, 4.6rem);
-            line-height: 1.05;
-            letter-spacing: -0.05em;
-            margin-bottom: 12px;
+        h1 {
+            font-size: clamp(2.7rem, 8vw, 5.3rem);
+            line-height: 1;
+            letter-spacing: -.065em;
         }
 
         .handle {
+            margin-top: 14px;
             color: var(--accent);
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 1rem;
-            margin-bottom: 18px;
+            font-family:
+                ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
 
-        .hero-description {
-            max-width: 650px;
-            margin: 0 auto 28px;
+        .status {
+            width: fit-content;
+            margin: 20px auto 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 11px;
+            border: 1px solid rgba(63,185,80,.28);
+            border-radius: 999px;
+            background: rgba(63,185,80,.08);
+            color: #7ee787;
+            font-size: .83rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 10px rgba(63,185,80,.7);
+        }
+
+        .hero-text {
+            max-width: 790px;
+            margin: 22px auto 28px;
             color: var(--muted);
-            font-size: 1.08rem;
+            font-size: 1.05rem;
         }
 
         .buttons {
             display: flex;
-            justify-content: center;
             flex-wrap: wrap;
-            gap: 12px;
+            justify-content: center;
+            gap: 11px;
         }
 
-        .button {
+        .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 130px;
+            min-width: 125px;
             padding: 11px 18px;
             border: 1px solid var(--border);
             border-radius: 10px;
             background: var(--card);
-            color: var(--text);
-            font-weight: 600;
-            transition:
-                transform 0.2s ease,
-                background 0.2s ease,
-                border-color 0.2s ease;
+            font-weight: 650;
+            transition: .2s;
         }
 
-        .button:hover {
+        .btn:hover {
             transform: translateY(-2px);
-            background: var(--card-hover);
-            border-color: #344255;
+            background: var(--card2);
+            border-color: #415266;
         }
 
-        .button.primary {
+        .btn.primary {
             background: var(--accent);
-            color: #06111d;
             border-color: var(--accent);
+            color: #06111d;
         }
 
-        .button.primary:hover {
-            background: var(--accent-hover);
-            border-color: var(--accent-hover);
+        .btn.primary:hover {
+            background: var(--accent2);
+            border-color: var(--accent2);
         }
 
         /* Sections */
 
         section {
-            padding: 55px 0;
+            padding: 72px 0;
+        }
+
+        .eyebrow {
+            margin-bottom: 5px;
+            color: var(--accent);
+            font-size: .76rem;
+            font-weight: 750;
+            letter-spacing: .13em;
+            text-transform: uppercase;
         }
 
         .section-title {
-            font-size: 1.7rem;
-            letter-spacing: -0.03em;
-            margin-bottom: 22px;
+            font-size: 2rem;
+            letter-spacing: -.04em;
         }
 
-        .section-text {
+        .section-description {
+            max-width: 790px;
+            margin-top: 10px;
             color: var(--muted);
-            max-width: 760px;
+        }
+
+        .section-head {
+            margin-bottom: 30px;
         }
 
         /* Cards */
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(2,minmax(0,1fr));
             gap: 16px;
         }
 
         .card {
-            background: rgba(16, 21, 29, 0.82);
+            padding: 23px;
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 22px;
-            transition:
-                transform 0.2s ease,
-                border-color 0.2s ease,
-                background 0.2s ease;
+            border-radius: 15px;
+            background: rgba(16,23,32,.84);
+            transition: .2s;
         }
 
         .card:hover {
             transform: translateY(-3px);
-            background: var(--card-hover);
-            border-color: #334155;
+            background: var(--card2);
+            border-color: #344457;
         }
 
         .card h3 {
             margin-bottom: 8px;
-            font-size: 1.05rem;
+            font-size: 1.08rem;
         }
 
         .card p {
             color: var(--muted);
-            font-size: 0.95rem;
+            font-size: .95rem;
+        }
+
+        .linkmore {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--accent);
+            font-size: .88rem;
+            font-weight: 650;
         }
 
         /* Tags */
@@ -242,34 +333,126 @@
         .tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 9px;
-            margin-top: 20px;
+            gap: 8px;
+            margin-top: 22px;
         }
 
         .tag {
+            padding: 6px 11px;
             border: 1px solid var(--border);
+            border-radius: 999px;
             background: var(--card);
             color: var(--muted);
-            border-radius: 999px;
-            padding: 6px 11px;
-            font-size: 0.85rem;
+            font-size: .83rem;
+        }
+
+        /* Timeline */
+
+        .timeline {
+            display: grid;
+            gap: 15px;
+        }
+
+        .timeline-item {
+            padding: 23px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: rgba(16,23,32,.82);
+        }
+
+        .timeline-label {
+            margin-bottom: 5px;
+            color: var(--accent);
+            font-size: .77rem;
+            font-weight: 750;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .timeline-item h3 {
+            margin-bottom: 7px;
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+        }
+
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .pill {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #0d141d;
+            color: #c3ced9;
+            font-size: .83rem;
+        }
+
+        /* Social links */
+
+        .links {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 12px;
+        }
+
+        .social {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--card);
+            transition: .2s;
+        }
+
+        .social:hover {
+            transform: translateY(-2px);
+            background: var(--card2);
+            border-color: #344457;
+        }
+
+        .social-name {
+            font-weight: 700;
+        }
+
+        .social-url {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: .8rem;
+            word-break: break-all;
+        }
+
+        .arrow {
+            color: var(--accent);
+            font-size: 1.15rem;
         }
 
         /* Footer */
 
         footer {
+            margin-top: 40px;
+            padding: 35px 0 50px;
             border-top: 1px solid var(--border);
-            margin-top: 30px;
-            padding: 30px 0 45px;
             color: var(--muted);
             text-align: center;
-            font-size: 0.9rem;
+            font-size: .87rem;
         }
 
-        /* Mobile */
+        footer a {
+            color: var(--accent);
+        }
 
-        @media (max-width: 700px) {
-            .nav-inner {
+        @media (max-width: 720px) {
+
+            .nav {
                 justify-content: center;
             }
 
@@ -277,13 +460,13 @@
                 display: none;
             }
 
-            .nav-links {
-                gap: 16px;
-                font-size: 0.88rem;
+            .navlinks {
+                gap: 12px;
+                font-size: .8rem;
             }
 
             .hero {
-                padding-top: 65px;
+                padding: 70px 0 60px;
             }
 
             .avatar {
@@ -291,12 +474,17 @@
                 height: 125px;
             }
 
-            .grid {
+            .grid,
+            .links {
                 grid-template-columns: 1fr;
             }
 
             section {
-                padding: 42px 0;
+                padding: 52px 0;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
             }
         }
     </style>
@@ -304,216 +492,820 @@
 
 <body>
 
-    <nav>
-        <div class="container nav-inner">
-            <a class="brand" href="#top">Yogesh Champ</a>
+<nav>
+    <div class="container nav">
 
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#projects">Projects</a>
-                <a href="#rom-history">ROM History</a>
-                <a href="#links">Links</a>
-            </div>
+        <a class="brand" href="#top">
+            Yogesh Champ
+        </a>
+
+        <div class="navlinks">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#roms">ROM History</a>
+            <a href="#interests">Interests</a>
+            <a href="#links">Links</a>
         </div>
-    </nav>
 
-    <main id="top">
+    </div>
+</nav>
 
-        <!-- Hero -->
+<main id="top">
 
-        <header class="hero">
-            <div class="container">
+    <!-- HERO -->
 
-                <img
-                    class="avatar"
-                    src="avatar.png"
-                    alt="Yogesh Champ"
-                >
+    <header class="hero">
 
-                <h1>Yogesh Champ</h1>
-
-                <div class="handle">@yogesh-champ</div>
-
-                <p class="hero-description">
-                    Android developer, custom ROM developer and occasional ROM tester.
-                    Interested in clean Android, open source software, device trees
-                    and low-level experimentation.
-                </p>
-
-                <div class="buttons">
-                    <a
-                        class="button primary"
-                        href="https://github.com/yogesh-champ"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        GitHub
-                    </a>
-
-                    <a
-                        class="button"
-                        href="https://t.me/Yogesh_champ"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Telegram
-                    </a>
-                </div>
-
-            </div>
-        </header>
-
-        <!-- About -->
-
-        <section id="about">
-            <div class="container">
-
-                <h2 class="section-title">About</h2>
-
-                <p class="section-text">
-                    I'm Yogesh Champ, an Android developer and custom ROM enthusiast.
-                    I work with Android development, device trees, ROM builds and
-                    ROM testing. I enjoy experimenting with software at a low level
-                    and keeping systems clean and minimal.
-                </p>
-
-                <div class="tags">
-                    <span class="tag">Android</span>
-                    <span class="tag">Custom ROMs</span>
-                    <span class="tag">Open Source</span>
-                    <span class="tag">Device Trees</span>
-                    <span class="tag">ROM Testing</span>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Projects -->
-
-        <section id="projects">
-            <div class="container">
-
-                <h2 class="section-title">Projects</h2>
-
-                <div class="grid">
-
-                    <a
-                        class="card"
-                        href="https://github.com/yogesh-champ/android_device_asus_X00T"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <h3>ASUS X00T Device Tree</h3>
-                        <p>
-                            Android device-tree work for the ASUS Zenfone Max Pro M1.
-                        </p>
-                    </a>
-
-                    <a
-                        class="card"
-                        href="https://github.com/yogesh-champ/customromguide"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <h3>Custom ROM Guide</h3>
-                        <p>
-                            Notes and resources for building Android custom ROMs.
-                        </p>
-                    </a>
-
-                    <a
-                        class="card"
-                        href="https://github.com/yogesh-champ"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <h3>More on GitHub</h3>
-                        <p>
-                            Explore my other public Android and open-source projects.
-                        </p>
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ROM History -->
-
-        <section id="rom-history">
-            <div class="container">
-
-                <h2 class="section-title">ROM History</h2>
-
-                <p class="section-text">
-                    My public custom-ROM work and testing history spans multiple
-                    Android devices and projects.
-                </p>
-
-                <div class="grid" style="margin-top: 22px;">
-
-                    <div class="card">
-                        <h3>ASUS Zenfone Max Pro M1</h3>
-                        <p>
-                            X00T / X00TD ROM development and testing, including
-                            projects such as RiceDroid, Bianca, DerpFest,
-                            BlissROM, Project 404, BananaDroid, Nusantara,
-                            Project Elixir, CherishOS, VoltageOS and others.
-                        </p>
-                    </div>
-
-                    <div class="card">
-                        <h3>Nothing Phone (1)</h3>
-                        <p>
-                            ROM testing for the Spacewar device, including
-                            projects such as CherishOS and Project Elixir.
-                        </p>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Links -->
-
-        <section id="links">
-            <div class="container">
-
-                <h2 class="section-title">Links</h2>
-
-                <div class="buttons" style="justify-content: flex-start;">
-
-                    <a
-                        class="button primary"
-                        href="https://github.com/yogesh-champ"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        GitHub
-                    </a>
-
-                    <a
-                        class="button"
-                        href="https://t.me/Yogesh_champ"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Telegram
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer>
         <div class="container">
-            © 2026 Yogesh Champ · Built with plain HTML & CSS
+
+            <img
+                class="avatar"
+                src="avatar.png"
+                alt="Yogesh Champ"
+                width="155"
+                height="155"
+            >
+
+            <h1>Yogesh Champ</h1>
+
+            <div class="handle">@yogesh-champ</div>
+
+            <div class="status">
+                <span class="dot"></span>
+                Still occasionally testing new ROMs
+            </div>
+
+            <p class="hero-text">
+                Android developer, custom ROM developer and ROM tester
+                interested in clean Android, open source software,
+                device trees, Linux, emulation and low-level experimentation.
+            </p>
+
+            <div class="buttons">
+
+                <a
+                    class="btn primary"
+                    href="https://github.com/yogesh-champ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub
+                </a>
+
+                <a
+                    class="btn"
+                    href="https://t.me/Yogesh_champ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Telegram
+                </a>
+
+                <a
+                    class="btn"
+                    href="https://www.instagram.com/yogesh_champ/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Instagram
+                </a>
+
+            </div>
+
         </div>
-    </footer>
+
+    </header>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <div class="container">
+
+            <div class="section-head">
+                <div class="eyebrow">About me</div>
+
+                <h2 class="section-title">
+                    Android, ROMs & experimentation
+                </h2>
+            </div>
+
+            <p class="section-description">
+                I'm Yogesh Champ — an Android developer, custom ROM
+                enthusiast and occasional ROM tester. A large part of my
+                public technical history is connected to Android custom
+                ROMs, device trees, device development and ROM testing.
+            </p>
+
+            <p class="section-description">
+                I prefer clean and minimal systems, open-source software
+                and understanding what happens underneath the interface.
+                My interests span Android, Linux, custom ROMs, kernels,
+                firmware, emulation and PC hardware.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Android</span>
+                <span class="tag">Custom ROMs</span>
+                <span class="tag">ROM Testing</span>
+                <span class="tag">Device Trees</span>
+                <span class="tag">Linux</span>
+                <span class="tag">Open Source</span>
+                <span class="tag">Git</span>
+                <span class="tag">Emulation</span>
+                <span class="tag">PC Hardware</span>
+                <span class="tag">Snapdragon</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <div class="container">
+
+            <div class="section-head">
+                <div class="eyebrow">Technical interests</div>
+
+                <h2 class="section-title">
+                    What I work with
+                </h2>
+            </div>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Android Development</h3>
+
+                    <p>
+                        Android development, device trees, ROM builds,
+                        firmware, recovery environments and system-level
+                        experimentation.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Custom ROMs</h3>
+
+                    <p>
+                        ROM building, porting, testing, debugging and
+                        experimenting with different Android releases
+                        and device configurations.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Low-Level Android</h3>
+
+                    <p>
+                        Rooting, bootloaders, flashing, kernels,
+                        recovery environments, system modification and
+                        troubleshooting.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Open Source & Linux</h3>
+
+                    <p>
+                        Linux environments, Git workflows, source-based
+                        development and open-source Android projects.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+        <div class="container">
+
+            <div class="section-head">
+                <div class="eyebrow">GitHub</div>
+
+                <h2 class="section-title">
+                    Public projects
+                </h2>
+
+                <p class="section-description">
+                    My currently visible GitHub repositories include Android
+                    device-tree work, ROM-building material, local manifest
+                    work and WSA-related tooling. :contentReference[oaicite:5]{index=5}
+                </p>
+            </div>
+
+            <div class="grid">
+
+                <a
+                    class="card"
+                    href="https://github.com/yogesh-champ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <h3>GitHub Profile</h3>
+
+                    <p>
+                        Main public profile and repository list.
+                    </p>
+
+                    <span class="linkmore">
+                        github.com/yogesh-champ →
+                    </span>
+                </a>
+
+                <a
+                    class="card"
+                    href="https://github.com/yogesh-champ/android_device_asus_X00T"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <h3>android_device_asus_X00T</h3>
+
+                    <p>
+                        ASUS Zenfone Max Pro M1 / X00T device-tree work.
+                        The public repository includes an Android 12.1 branch.
+                    </p>
+
+                    <span class="linkmore">
+                        View repository →
+                    </span>
+                </a>
+
+                <a
+                    class="card"
+                    href="https://github.com/yogesh-champ/customromguide"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <h3>customromguide</h3>
+
+                    <p>
+                        Public ROM-build guide and Android custom-ROM
+                        build notes.
+                    </p>
+
+                    <span class="linkmore">
+                        View repository →
+                    </span>
+                </a>
+
+                <a
+                    class="card"
+                    href="https://github.com/yogesh-champ/local_manifest"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <h3>local_manifest</h3>
+
+                    <p>
+                        Public Android local-manifest repository.
+                    </p>
+
+                    <span class="linkmore">
+                        View repository →
+                    </span>
+                </a>
+
+                <a
+                    class="card"
+                    href="https://github.com/yogesh-champ/MagiskOnWSALocal"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <h3>MagiskOnWSALocal</h3>
+
+                    <p>
+                        WSA-related public project work integrating Magisk
+                        and Google Apps.
+                    </p>
+
+                    <span class="linkmore">
+                        View repository →
+                    </span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ROM HISTORY -->
+
+    <section id="roms">
+
+        <div class="container">
+
+            <div class="section-head">
+                <div class="eyebrow">Public Android history</div>
+
+                <h2 class="section-title">
+                    Custom ROM history
+                </h2>
+
+                <p class="section-description">
+                    A public record of ROM development and testing associated
+                    with @Yogesh_champ. Roles differ by project, so this site
+                    distinguishes between maintainer and tester where the
+                    public source does.
+                </p>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+
+                    <div class="timeline-label">
+                        ASUS Zenfone Max Pro M1
+                    </div>
+
+                    <h3>
+                        X00T / X00TD
+                    </h3>
+
+                    <p>
+                        One of the biggest parts of my custom-ROM history.
+                        Public releases credit me across multiple projects,
+                        including maintainer and testing roles.
+                    </p>
+
+                    <div class="pills">
+                        <span class="pill">RiceDroid</span>
+                        <span class="pill">Bianca Project</span>
+                        <span class="pill">BlissROM</span>
+                        <span class="pill">Project 404</span>
+                        <span class="pill">DerpFest</span>
+                        <span class="pill">BananaDroid</span>
+                        <span class="pill">Nusantara Project</span>
+                        <span class="pill">Project Elixir</span>
+                        <span class="pill">CherishOS</span>
+                        <span class="pill">VoltageOS</span>
+                        <span class="pill">Xtended</span>
+                        <span class="pill">LineageOS</span>
+                        <span class="pill">AwakenOS</span>
+                    </div>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <div class="timeline-label">
+                        Nothing Phone (1)
+                    </div>
+
+                    <h3>
+                        Spacewar
+                    </h3>
+
+                    <p>
+                        Public ROM testing references include CherishOS
+                        and other Android ROM work for Nothing Phone (1).
+                    </p>
+
+                    <div class="pills">
+                        <span class="pill">CherishOS</span>
+                        <span class="pill">Project Elixir</span>
+                    </div>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <div class="timeline-label">
+                        Current
+                    </div>
+
+                    <h3>
+                        Occasional ROM Testing
+                    </h3>
+
+                    <p>
+                        Custom-ROM testing is still something I do from
+                        time to time. It remains an ongoing technical
+                        interest rather than a full-time activity.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PUBLIC REFERENCES -->
+
+    <section id="references">
+
+        <div class="container">
+
+            <div class="section-head">
+
+                <div class="eyebrow">
+                    Public references
+                </div>
+
+                <h2 class="section-title">
+                    ROM community references
+                </h2>
+
+                <p class="section-description">
+                    Public pages where the handle @Yogesh_champ appears
+                    in Android ROM testing or maintainer credits.
+                </p>
+
+            </div>
+
+            <div class="links">
+
+                <a
+                    class="social"
+                    href="https://t.me/s/ASUS_X00TD"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div>
+                        <div class="social-name">
+                            ASUS X00TD Updates
+                        </div>
+
+                        <div class="social-url">
+                            t.me/s/ASUS_X00TD
+                        </div>
+                    </div>
+
+                    <span class="arrow">→</span>
+                </a>
+
+                <a
+                    class="social"
+                    href="https://t.me/s/ASUS_X00TD/3860?q=%23FBE"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div>
+                        <div class="social-name">
+                            RiceDroid — X00TD
+                        </div>
+
+                        <div class="social-url">
+                            Maintainer: Yogesh champ
+                        </div>
+                    </div>
+
+                    <span class="arrow">→</span>
+                </a>
+
+                <a
+                    class="social"
+                    href="https://t.me/s/Asus_X00TD?before=4232"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div>
+                        <div class="social-name">
+                            Project 404 / CherishOS — X00TD
+                        </div>
+
+                        <div class="social-url">
+                            Testing references
+                        </div>
+                    </div>
+
+                    <span class="arrow">→</span>
+                </a>
+
+                <a
+                    class="social"
+                    href="https://t.me/s/ASUS_X00TD/4318"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div>
+                        <div class="social-name">
+                            BananaDroid — X00TD
+                        </div>
+
+                        <div class="social-url">
+                            Testing credits
+                        </div>
+                    </div>
+
+                    <span class="arrow">→</span>
+                </a>
+
+                <a
+                    class="social"
+                    href="https://t.me/s/ASUS_X00TD?q=%23Tarumanegara"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div>
+                        <div class="social-name">
+                            Nusantara Project — X00TD
+                        </div>
+
+                        <div class="social-url">
+                            Testing credits
+                        </div>
+                    </div>
+
+                    <span class="arrow">→</span>
+                </a>
+
+                <a
+                    class="social"
+                    href="https://t.me/s/CherishOS?q=%23Spacewar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div>
+                        <div class="social-name">
+                            CherishOS — Nothing Phone (1)
+                        </div>
+
+                        <div class="social-url">
+                            Spacewar testing reference
+                        </div>
+                    </div>
+
+                    <span class="arrow">→</span>
+                </a>
+
+                <a
+                    class="social"
+                    href="https://4pda.to/forum/index.php?showtopic=917031&st=41400"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div>
+                        <div class="social-name">
+                            4PDA — ASUS Zenfone Max Pro M1
+                        </div>
+
+                        <div class="social-url">
+                            Public tester reference
+                        </div>
+                    </div>
+
+                    <span class="arrow">→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- INTERESTS -->
+
+    <section id="interests">
+
+        <div class="container">
+
+            <div class="section-head">
+
+                <div class="eyebrow">
+                    Beyond ROMs
+                </div>
+
+                <h2 class="section-title">
+                    Other interests
+                </h2>
+
+            </div>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Linux & Minimal Systems</h3>
+
+                    <p>
+                        I like experimenting with minimal operating systems,
+                        Linux environments and stripped-down software setups.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Emulation</h3>
+
+                    <p>
+                        I enjoy game emulation and experimenting with
+                        handheld and console emulators.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>PC Hardware</h3>
+
+                    <p>
+                        PC building, GPUs, cooling, operating systems
+                        and performance testing are also part of my
+                        technical interests.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Gaming</h3>
+
+                    <p>
+                        I enjoy games such as Red Dead Redemption 2,
+                        God of War, Spider-Man and Uncharted.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Pokémon & Emulation</h3>
+
+                    <p>
+                        Pokémon and emulator experimentation are part
+                        of my long-running gaming interests.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Anime</h3>
+
+                    <p>
+                        Dragon Ball is a favorite.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SOCIAL LINKS -->
+
+    <section id="links">
+
+        <div class="container">
+
+            <div class="section-head">
+
+                <div class="eyebrow">
+                    Public identity
+                </div>
+
+                <h2 class="section-title">
+                    Find me online
+                </h2>
+
+                <p class="section-description">
+                    My public profiles and technical accounts.
+                </p>
+
+            </div>
+
+            <div class="links">
+
+                <a
+                    class="social"
+                    href="https://github.com/yogesh-champ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div>
+                        <div class="social-name">GitHub</div>
+                        <div class="social-url">
+                            github.com/yogesh-champ
+                        </div>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+
+                <a
+                    class="social"
+                    href="https://t.me/Yogesh_champ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div>
+                        <div class="social-name">Telegram</div>
+                        <div class="social-url">
+                            @Yogesh_champ
+                        </div>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+
+                <a
+                    class="social"
+                    href="https://www.instagram.com/yogesh_champ/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div>
+                        <div class="social-name">Instagram</div>
+                        <div class="social-url">
+                            instagram.com/yogesh_champ
+                        </div>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+
+                <a
+                    class="social"
+                    href="https://www.youtube.com/channel/UCGqVEg0-Iikpta8ChcCrV1w"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div>
+                        <div class="social-name">YouTube</div>
+                        <div class="social-url">
+                            YouTube channel
+                        </div>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+
+                <a
+                    class="social"
+                    href="https://in.pinterest.com/yogesh0champ/_profile/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div>
+                        <div class="social-name">Pinterest</div>
+                        <div class="social-url">
+                            pinterest.com/yogesh0champ
+                        </div>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+
+                <a
+                    class="social"
+                    href="https://x.com/Yogesh_Champ002"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div>
+                        <div class="social-name">X</div>
+                        <div class="social-url">
+                            x.com/Yogesh_Champ002
+                        </div>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <div class="container">
+
+        <p>
+            © 2026 Yogesh Champ
+        </p>
+
+        <p style="margin-top:6px;">
+            Android · Custom ROMs · Open Source · Linux · Emulation
+        </p>
+
+        <p style="margin-top:10px;">
+            <a href="https://github.com/yogesh-champ"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+
+            &nbsp;·&nbsp;
+
+            <a href="https://t.me/Yogesh_champ"
+               target="_blank"
+               rel="noopener noreferrer">
+                Telegram
+            </a>
+
+            &nbsp;·&nbsp;
+
+            <a href="https://x.com/Yogesh_Champ002"
+               target="_blank"
+               rel="noopener noreferrer">
+                X
+            </a>
+        </p>
+
+    </div>
+
+</footer>
 
 </body>
-</html>
