@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ROM History — Yogesh Champ</title>
+
+    <meta
+        name="description"
+        content="Yogesh Champ's public Android custom ROM development and testing history across ASUS X00T/X00TD and Nothing Phone (1)."
+    >
+
+    <meta name="author" content="Yogesh Champ">
+
+    <link
+        rel="canonical"
+        href="https://yogesh-champ.github.io/rom-history.html"
+    >
+
+    <style>
+        :root {
+            --bg: #070a0f;
+            --bg-soft: #0b1119;
+            --card: #101720;
+            --card-hover: #141d28;
+            --text: #f4f7fb;
+            --muted: #9eabb8;
+            --muted-strong: #c3ced9;
+            --border: #202c39;
+            --border-light: #344457;
+            --accent: #58a6ff;
+            --accent-hover: #79b8ff;
+            --green: #3fb950;
+            --yellow: #d29922;
+            --max: 1080px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            color: var(--text);
+            background:
+                radial-gradient(
+                    circle at 50% -10%,
+                    #17273b 0%,
+                    var(--bg) 40%
+                ),
+                var(--bg);
+
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Helvetica,
+                Arial,
+                sans-serif;
+
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(calc(100% - 32px), var(--max));
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            border-bottom:
+                1px solid rgba(255,255,255,.06);
+
+            background:
+                rgba(7,10,15,.78);
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .nav {
+            min-height: 64px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+        .brand {
+            font-weight: 750;
+            letter-spacing: -.02em;
+        }
+
+        .navlinks {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+
+            gap: 18px;
+
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .navlinks a:hover {
+            color: var(--text);
+        }
+
+        /* Hero */
+
+        .hero {
+            padding: 85px 0 65px;
+        }
+
+        .eyebrow {
+            margin-bottom: 7px;
+
+            color: var(--accent);
+
+            font-size: .76rem;
+            font-weight: 750;
+
+            letter-spacing: .13em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size:
+                clamp(2.6rem, 7vw, 4.8rem);
+
+            line-height: 1.02;
+            letter-spacing: -.06em;
+        }
+
+        .hero p {
+            max-width: 820px;
+
+            margin-top: 18px;
+
+            color: var(--muted);
+
+            font-size: 1.04rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 11px;
+
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 10px 17px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 10px;
+
+            background: var(--card);
+
+            font-weight: 650;
+
+            transition: .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+
+            background:
+                var(--card-hover);
+
+            border-color:
+                var(--border-light);
+        }
+
+        .btn.primary {
+            color: #06111d;
+
+            background:
+                var(--accent);
+
+            border-color:
+                var(--accent);
+        }
+
+        .btn.primary:hover {
+            background:
+                var(--accent-hover);
+
+            border-color:
+                var(--accent-hover);
+        }
+
+        /* Summary */
+
+        .summary {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0,1fr));
+
+            gap: 14px;
+
+            margin-top: 35px;
+        }
+
+        .summary-card {
+            padding: 20px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 14px;
+
+            background:
+                rgba(16,23,32,.82);
+        }
+
+        .summary-number {
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .summary-label {
+            margin-top: 3px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                .86rem;
+        }
+
+        /* Main sections */
+
+        section {
+            padding: 62px 0;
+        }
+
+        .section-head {
+            margin-bottom: 26px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            letter-spacing: -.04em;
+        }
+
+        .section-description {
+            max-width: 800px;
+
+            margin-top: 9px;
+
+            color:
+                var(--muted);
+        }
+
+        /* Device header */
+
+        .device {
+            margin-top: 20px;
+            padding: 26px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                16px;
+
+            background:
+                rgba(16,23,32,.82);
+        }
+
+        .device-label {
+            color:
+                var(--accent);
+
+            font-size:
+                .76rem;
+
+            font-weight:
+                750;
+
+            letter-spacing:
+                .11em;
+
+            text-transform:
+                uppercase;
+        }
+
+        .device h3 {
+            margin-top:
+                5px;
+
+            font-size:
+                1.45rem;
+
+            letter-spacing:
+                -.025em;
+        }
+
+        .device-description {
+            margin-top:
+                8px;
+
+            color:
+                var(--muted);
+        }
+
+        /* ROM cards */
+
+        .rom-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0,1fr));
+
+            gap: 14px;
+
+            margin-top: 18px;
+        }
+
+        .rom-card {
+            padding: 22px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                14px;
+
+            background:
+                var(--card);
+
+            transition:
+                transform .2s ease,
+                background .2s ease,
+                border-color .2s ease;
+        }
+
+        .rom-card:hover {
+            transform:
+                translateY(-3px);
+
+            background:
+                var(--card-hover);
+
+            border-color:
+                var(--border-light);
+        }
+
+        .rom-top {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: flex-start;
+
+            gap: 15px;
+        }
+
+        .rom-name {
+            font-size:
+                1.08rem;
+
+            font-weight:
+                750;
+        }
+
+        .role {
+            flex-shrink: 0;
+
+            padding:
+                5px 9px;
+
+            border-radius:
+                999px;
+
+            font-size:
+                .72rem;
+
+            font-weight:
+                750;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                .06em;
+        }
+
+        .role.maintainer {
+            background:
+                rgba(88,166,255,.12);
+
+            color:
+                #79b8ff;
+
+            border:
+                1px solid rgba(88,166,255,.25);
+        }
+
+        .role.tester {
+            background:
+                rgba(63,185,80,.10);
+
+            color:
+                #7ee787;
+
+            border:
+                1px solid rgba(63,185,80,.25);
+        }
+
+        .role.likely {
+            background:
+                rgba(210,153,34,.10);
+
+            color:
+                #e3b341;
+
+            border:
+                1px solid rgba(210,153,34,.25);
+        }
+
+        .rom-card p {
+            margin-top:
+                9px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                .92rem;
+        }
+
+        .rom-links {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-top:
+                14px;
+        }
+
+        .rom-link {
+            color:
+                var(--accent);
+
+            font-size:
+                .84rem;
+
+            font-weight:
+                650;
+        }
+
+        /* Evidence */
+
+        .evidence-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0,1fr));
+
+            gap: 12px;
+        }
+
+        .evidence {
+            display: block;
+
+            padding:
+                18px 20px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                12px;
+
+            background:
+                var(--card);
+
+            transition:
+                .2s;
+        }
+
+        .evidence:hover {
+            transform:
+                translateY(-2px);
+
+            background:
+                var(--card-hover);
+
+            border-color:
+                var(--border-light);
+        }
+
+        .evidence-title {
+            font-weight:
+                700;
+        }
+
+        .evidence-meta {
+            margin-top:
+                4px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                .82rem;
+        }
+
+        /* Legend */
+
+        .legend {
+            display:
+                flex;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                14px;
+
+            margin-top:
+                25px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                .82rem;
+        }
+
+        .legend-item {
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                7px;
+        }
+
+        .legend-dot {
+            width:
+                8px;
+
+            height:
+                8px;
+
+            border-radius:
+                50%;
+        }
+
+        .blue {
+            background:
+                var(--accent);
+        }
+
+        .green {
+            background:
+                var(--green);
+        }
+
+        .yellow {
+            background:
+                var(--yellow);
+        }
+
+        /* Current */
+
+        .current {
+            padding:
+                25px;
+
+            border:
+                1px solid rgba(63,185,80,.22);
+
+            border-radius:
+                14px;
+
+            background:
+                rgba(63,185,80,.05);
+        }
+
+        .current h3 {
+            color:
+                #7ee787;
+        }
+
+        .current p {
+            margin-top:
+                7px;
+
+            color:
+                var(--muted);
+        }
+
+        /* Footer */
+
+        footer {
+            margin-top:
+                45px;
+
+            padding:
+                35px 0 50px;
+
+            border-top:
+                1px solid var(--border);
+
+            color:
+                var(--muted);
+
+            text-align:
+                center;
+
+            font-size:
+                .87rem;
+        }
+
+        footer a {
+            color:
+                var(--accent);
+        }
+
+        /* Mobile */
+
+        @media (max-width: 720px) {
+
+            .nav {
+                justify-content:
+                    center;
+            }
+
+            .brand {
+                display:
+                    none;
+            }
+
+            .navlinks {
+                gap:
+                    12px;
+
+                font-size:
+                    .8rem;
+            }
+
+            .hero {
+                padding:
+                    65px 0 50px;
+            }
+
+            .summary,
+            .rom-grid,
+            .evidence-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+            section {
+                padding:
+                    48px 0;
+            }
+
+            .section-title {
+                font-size:
+                    1.7rem;
+            }
+
+            .rom-top {
+                flex-direction:
+                    column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="container nav">
+
+        <a
+            class="brand"
+            href="index.html"
+        >
+            Yogesh Champ
+        </a>
+
+        <div class="navlinks">
+            <a href="index.html">Home</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="#asus">X00T/X00TD</a>
+            <a href="#spacewar">Spacewar</a>
+            <a href="#evidence">Evidence</a>
+        </div>
+
+    </div>
+</nav>
+
+<main>
+
+    <!-- HERO -->
+
+    <header class="hero">
+
+        <div class="container">
+
+            <div class="eyebrow">
+                Android history
+            </div>
+
+            <h1>
+                ROM History
+            </h1>
+
+            <p>
+                A public archive of my custom-ROM development and testing
+                history, with a focus on ASUS Zenfone Max Pro M1 (X00T/X00TD)
+                and Nothing Phone (1).
+            </p>
+
+            <div class="hero-buttons">
+
+                <a
+                    class="btn primary"
+                    href="index.html"
+                >
+                    ← Back to home
+                </a>
+
+                <a
+                    class="btn"
+                    href="https://github.com/yogesh-champ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub
+                </a>
+
+                <a
+                    class="btn"
+                    href="https://t.me/Yogesh_champ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Telegram
+                </a>
+
+            </div>
+
+            <div class="summary">
+
+                <div class="summary-card">
+                    <div class="summary-number">
+                        X00T/X00TD
+                    </div>
+
+                    <div class="summary-label">
+                        Major ROM development & testing device
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-number">
+                        Spacewar
+                    </div>
+
+                    <div class="summary-label">
+                        Nothing Phone (1)
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-number">
+                        2026
+                    </div>
+
+                    <div class="summary-label">
+                        Public tester credits still appear
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- ASUS -->
+
+    <section id="asus">
+
+        <div class="container">
+
+            <div class="section-head">
+
+                <div class="eyebrow">
+                    ASUS
+                </div>
+
+                <h2 class="section-title">
+                    Zenfone Max Pro M1
+                </h2>
+
+                <p class="section-description">
+                    X00T / X00TD is the device most strongly associated
+                    with my public custom-ROM history. Public releases
+                    contain maintainer and tester credits for
+                    @Yogesh_champ across many ROM projects.
+                </p>
+
+            </div>
+
+            <div class="device">
+
+                <div class="device-label">
+                    X00T / X00TD
+                </div>
+
+                <h3>
+                    ASUS Zenfone Max Pro M1
+                </h3>
+
+                <p class="device-description">
+                    Custom ROM development, device-tree work, maintenance
+                    and testing across multiple Android releases.
+                </p>
+
+            </div>
+
+            <div class="rom-grid">
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            RiceDroid
+                        </div>
+
+                        <span class="role maintainer">
+                            Maintainer
+                        </span>
+                    </div>
+
+                    <p>
+                        Public X00TD release credits Yogesh champ as
+                        maintainer for RiceDroid v3.5 / Android 12.1.
+                    </p>
+
+                    <div class="rom-links">
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/ASUS_X00TD/3860?q=%23FBE"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            Bianca Project
+                        </div>
+
+                        <span class="role maintainer">
+                            Maintainer
+                        </span>
+                    </div>
+
+                    <p>
+                        Public X00TD Android 12.1 release material
+                        credits Yogesh champ as maintainer.
+                    </p>
+
+                    <div class="rom-links">
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/Asus_X00TD?before=4232"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            DerpFest
+                        </div>
+
+                        <span class="role tester">
+                            Tester
+                        </span>
+                    </div>
+
+                    <p>
+                        Public X00TD releases credit @Yogesh_champ
+                        for testing.
+                    </p>
+
+                    <div class="rom-links">
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/ASUS_X00TD?q=%23Android16"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            LineageOS
+                        </div>
+
+                        <span class="role tester">
+                            Tester
+                        </span>
+                    </div>
+
+                    <p>
+                        Public X00TD LineageOS 17.1 hotfix release
+                        credits @Yogesh_champ as tester.
+                    </p>
+
+                    <div class="rom-links">
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/Asus_X00TD?before=4722"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            LumineDroid
+                        </div>
+
+                        <span class="role tester">
+                            Tester
+                        </span>
+                    </div>
+
+                    <p>
+                        Android 16 X00TD release from January 2026
+                        credits @Yogesh_champ as tester.
+                    </p>
+
+                    <div class="rom-links">
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/ASUS_X00TD"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            LunarisAOSP
+                        </div>
+
+                        <span class="role tester">
+                            Tester
+                        </span>
+                    </div>
+
+                    <p>
+                        X00TD Android 16 release from January 2026
+                        credits @Yogesh_champ as tester.
+                    </p>
+
+                    <div class="rom-links">
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/ASUS_X00TD?q=%23Android16"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            QASSA
+                        </div>
+
+                        <span class="role tester">
+                            Tester
+                        </span>
+                    </div>
+
+                    <p>
+                        QASSA / SISU X00T/D Android 10 build from
+                        January 2026 credits @Yogesh_champ as tester.
+                    </p>
+
+                    <div class="rom-links">
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/ASUS_X00TD"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            BlissROM
+                        </div>
+
+                        <span class="role tester">
+                            Tester
+                        </span>
+                    </div>
+
+                    <p>
+                        Part of the public X00T/X00TD ROM testing
+                        history associated with @Yogesh_champ.
+                    </p>
+
+                    <div class="rom-links">
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/Asus_X00TD?before=4232"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            Project 404
+                        </div>
+
+                        <span class="role tester">
+                            Tester
+                        </span>
+                    </div>
+
+                    <p>
+                        Public X00T/X00TD references associate
+                        @Yogesh_champ with testing.
+                    </p>
+
+                    <div class="rom-links">
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/Asus_X00TD?before=4232"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            BananaDroid
+                        </div>
+
+                        <span class="role tester">
+                            Tester
+                        </span>
+                    </div>
+
+                    <p>
+                        Public X00T/X00TD release references include
+                        @Yogesh_champ in testing credits.
+                    </p>
+
+                    <div class="rom-links">
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/ASUS_X00TD/4318"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            Nusantara Project
+                        </div>
+
+                        <span class="role tester">
+                            Tester
+                        </span>
+                    </div>
+
+                    <p>
+                        Public X00T/X00TD ROM history includes
+                        @Yogesh_champ testing credits.
+                    </p>
+
+                    <div class="rom-links">
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/ASUS_X00TD?q=%23Tarumanegara"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            Project Elixir
+                        </div>
+
+                        <span class="role tester">
+                            Tester
+                        </span>
+                    </div>
+
+                    <p>
+                        Included in the public X00T/X00TD ROM testing
+                        history associated with @Yogesh_champ.
+                    </p>
+
+                    <div class="rom-links">
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/ASUS_X00TD"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            CherishOS
+                        </div>
+
+                        <span class="role tester">
+                            Tester
+                        </span>
+                    </div>
+
+                    <p>
+                        Public X00T/X00TD references include
+                        @Yogesh_champ in ROM testing credits.
+                    </p>
+
+                    <div class="rom-links">
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/ASUS_X00TD"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            VoltageOS
+                        </div>
+
+                        <span class="role tester">
+                            Tester
+                        </span>
+                    </div>
+
+                    <p>
+                        Part of the public X00T/X00TD testing history
+                        associated with the Yogesh_champ handle.
+                    </p>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            Xtended
+                        </div>
+
+                        <span class="role likely">
+                            Confirmed by Yogesh
+                        </span>
+                    </div>
+
+                    <p>
+                        X00T/X00TD testing history. The public source
+                        was marked uncertain, but Yogesh confirmed this
+                        association during the site-building process.
+                    </p>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+                        <div class="rom-name">
+                            AwakenOS
+                        </div>
+
+                        <span class="role likely">
+                            Confirmed by Yogesh
+                        </span>
+                    </div>
+
+                    <p>
+                        X00T/X00TD testing history. Included because
+                        Yogesh confirmed the public handle attribution.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- NOTHING PHONE -->
+
+    <section id="spacewar">
+
+        <div class="container">
+
+            <div class="section-head">
+
+                <div class="eyebrow">
+                    Nothing
+                </div>
+
+                <h2 class="section-title">
+                    Nothing Phone (1)
+                </h2>
+
+                <p class="section-description">
+                    Device codename: <strong>Spacewar</strong>.
+                    Public ROM releases credit @yogesh_champ for testing.
+                </p>
+
+            </div>
+
+            <div class="rom-grid">
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+
+                        <div class="rom-name">
+                            CherishOS
+                        </div>
+
+                        <span class="role tester">
+                            Tester
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Public CherishOS Spacewar releases credit
+                        @yogesh_champ for testing.
+                    </p>
+
+                    <div class="rom-links">
+
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/CherishOS?q=%23Spacewar"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <article class="rom-card">
+
+                    <div class="rom-top">
+
+                        <div class="rom-name">
+                            Project Elixir
+                        </div>
+
+                        <span class="role tester">
+                            Tester
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Public Nothing Phone (1) / Spacewar ROM testing
+                        history includes @yogesh_champ.
+                    </p>
+
+                    <div class="rom-links">
+
+                        <a
+                            class="rom-link"
+                            href="https://t.me/s/NothingPhone1Updates"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Public reference →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CURRENT -->
+
+    <section>
+
+        <div class="container">
+
+            <div class="current">
+
+                <h3>
+                    Current status
+                </h3>
+
+                <p>
+                    ROM testing is still something I do occasionally.
+                    I continue to test new ROMs from time to time,
+                    rather than treating it as a full-time activity.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EVIDENCE -->
+
+    <section id="evidence">
+
+        <div class="container">
+
+            <div class="section-head">
+
+                <div class="eyebrow">
+                    Public references
+                </div>
+
+                <h2 class="section-title">
+                    Source archive
+                </h2>
+
+                <p class="section-description">
+                    These are public community pages used to document
+                    the ROM history above.
+                </p>
+
+            </div>
+
+            <div class="evidence-grid">
+
+                <a
+                    class="evidence"
+                    href="https://t.me/s/ASUS_X00TD"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div class="evidence-title">
+                        ASUS X00TD Updates
+                    </div>
+
+                    <div class="evidence-meta">
+                        Current X00T/X00TD ROM archive
+                    </div>
+                </a>
+
+                <a
+                    class="evidence"
+                    href="https://t.me/s/ASUS_X00TD/3860?q=%23FBE"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div class="evidence-title">
+                        RiceDroid X00TD
+                    </div>
+
+                    <div class="evidence-meta">
+                        Yogesh champ maintainer credit
+                    </div>
+                </a>
+
+                <a
+                    class="evidence"
+                    href="https://t.me/s/Asus_X00TD?before=4232"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div class="evidence-title">
+                        X00TD ROM archive
+                    </div>
+
+                    <div class="evidence-meta">
+                        Multiple testing references
+                    </div>
+                </a>
+
+                <a
+                    class="evidence"
+                    href="https://t.me/s/ASUS_X00TD/4318"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div class="evidence-title">
+                        BananaDroid X00TD
+                    </div>
+
+                    <div class="evidence-meta">
+                        Tester credit
+                    </div>
+                </a>
+
+                <a
+                    class="evidence"
+                    href="https://t.me/s/CherishOS?q=%23Spacewar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div class="evidence-title">
+                        CherishOS Spacewar
+                    </div>
+
+                    <div class="evidence-meta">
+                        Nothing Phone (1) tester references
+                    </div>
+                </a>
+
+                <a
+                    class="evidence"
+                    href="https://t.me/s/NothingPhone1Updates"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div class="evidence-title">
+                        Nothing Phone (1) Updates
+                    </div>
+
+                    <div class="evidence-meta">
+                        Spacewar ROM community archive
+                    </div>
+                </a>
+
+                <a
+                    class="evidence"
+                    href="https://4pda.to/forum/index.php?showtopic=917031&st=41400"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <div class="evidence-title">
+                        4PDA — ASUS X00T/X00TD
+                    </div>
+
+                    <div class="evidence-meta">
+                        Public Android community archive
+                    </div>
+                </a>
+
+            </div>
+
+            <div class="legend">
+
+                <div class="legend-item">
+                    <span class="legend-dot blue"></span>
+                    Maintainer
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot green"></span>
+                    Tester
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot yellow"></span>
+                    Attribution confirmed directly by Yogesh
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <div class="container">
+
+        <p>
+            © 2026 Yogesh Champ
+        </p>
+
+        <p style="margin-top:7px;">
+            Android · Custom ROMs · Open Source
+        </p>
+
+        <p style="margin-top:10px;">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            &nbsp;·&nbsp;
+
+            <a
+                href="https://github.com/yogesh-champ"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                GitHub
+            </a>
+
+            &nbsp;·&nbsp;
+
+            <a
+                href="https://t.me/Yogesh_champ"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Telegram
+            </a>
+
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
